@@ -1,0 +1,10 @@
+@import "tailwindcss";
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* 🔥 Navbar fixed problem fix */
+section {
+  scroll-margin-top: 120px;
+}
