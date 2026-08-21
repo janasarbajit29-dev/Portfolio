@@ -59,7 +59,7 @@ const FeaturedProjects = () => {
                 <a href="#" className="px-6 py-2 rounded-xl bg-cyan-500 text-white text-sm hover:bg-cyan-600">
                   Live Demo
                 </a>
-                <a href="#" className="px-6 py-2 rounded-xl bg-white/10 text-white text-sm border border-white/10">
+                <a href="https://github.com/janasarbajit29-dev/Portfolio" className="px-6 py-2 rounded-xl bg-white/10 text-white text-sm border border-white/10">
                   GitHub
                 </a>
               </div>
@@ -102,7 +102,7 @@ const FeaturedProjects = () => {
                 <a href="#" className="px-6 py-2 rounded-xl bg-cyan-500 text-white text-sm">
                   Live Demo
                 </a>
-                <a href="#" className="px-6 py-2 rounded-xl bg-white/10 text-white text-sm border border-white/10">
+                <a href="https://github.com/janasarbajit29-dev/Todo_app" className="px-6 py-2 rounded-xl bg-white/10 text-white text-sm border border-white/10">
                   GitHub
                 </a>
               </div>
@@ -145,7 +145,7 @@ const FeaturedProjects = () => {
                 <a href="#" className="px-6 py-2 rounded-xl bg-cyan-500 text-white text-sm">
                   Live Demo
                 </a>
-                <a href="#" className="px-6 py-2 rounded-xl bg-white/10 text-white text-sm border border-white/10">
+                <a href="https://github.com/janasarbajit29-dev/student_management" className="px-6 py-2 rounded-xl bg-white/10 text-white text-sm border border-white/10">
                   GitHub
                 </a>
               </div>

@@ -21,11 +21,11 @@ const Hire = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
 
             {/* Card 1 */}
-            <div className="rounded-2xl bg-red-300 border border-white/10 p-8">
+            <div className="rounded-2xl bg-white border border-white/10 p-8">
               <div className="w-12 h-12 mb-4 flex items-center justify-center rounded-xl bg-cyan-500/20 text-cyan-400">
                 <i className="fa-solid fa-bolt"></i>
               </div>
-              <h4 className="text-white font-semibold text-lg mb-2">
+              <h4 className="text-black font-semibold text-lg mb-2">
                 Fast Learner
               </h4>
               <p className="text-gray-800 text-sm">
@@ -35,11 +35,11 @@ const Hire = () => {
             </div>
 
             {/* Card 2 */}
-            <div className="rounded-2xl bg-red-300 border border-white/10 p-8">
+            <div className="rounded-2xl bg-white border border-white/10 p-8">
               <div className="w-12 h-12 mb-4 flex items-center justify-center rounded-xl bg-indigo-500/20 text-indigo-400">
                 <i className="fa-solid fa-code"></i>
               </div>
-              <h4 className="text-white font-semibold text-lg mb-2">
+              <h4 className="text-black font-semibold text-lg mb-2">
                 Clean Code
               </h4>
               <p className="text-gray-800 text-sm">
@@ -49,11 +49,11 @@ const Hire = () => {
             </div>
 
             {/* Card 3 */}
-            <div className="rounded-2xl bg-red-300 border border-white/10 p-8">
+            <div className="rounded-2xl bg-white border border-white/10 p-8">
               <div className="w-12 h-12 mb-4 flex items-center justify-center rounded-xl bg-pink-500/20 text-pink-400">
                 <i className="fa-solid fa-lightbulb"></i>
               </div>
-              <h4 className="text-white font-semibold text-lg mb-2">
+              <h4 className="text-black font-semibold text-lg mb-2">
                 Problem Solver
               </h4>
               <p className="text-gray-800 text-sm">
@@ -63,11 +63,11 @@ const Hire = () => {
             </div>
 
             {/* Card 4 */}
-            <div className="rounded-2xl bg-red-300 border-white/10 p-8">
+            <div className="rounded-2xl bg-white border border-white/10 p-8">
               <div className="w-12 h-12 mb-4 flex items-center justify-center rounded-xl bg-cyan-500/20 text-cyan-400">
                 <i className="fa-solid fa-rocket"></i>
               </div>
-              <h4 className="text-white font-semibold text-lg mb-2">
+              <h4 className="text-black font-semibold text-lg mb-2">
                 Project Experience
               </h4>
               <p className="text-gray-800 text-sm">

@@ -1,123 +1,163 @@
 import React, { useState, useEffect } from "react";
-const LINKS = [
-  { id: "home", label: "Home" },
-  { id: "about", label: "About" },
-  { id: "projects", label: "Projects" },
-  { id: "skills", label: "Skills" },
-  { id: "contact", label: "Contact" },
-];
+import { Download, Sun, Moon, Menu, X } from "lucide-react";
 
 const Navbar = () => {
+  const [activeSection, setActiveSection] = useState("home");
+  const [scrolled, setScrolled] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [darkMode, setDarkMode] = useState(true);
 
-  const [open, setOpen] = useState(false);
-  const [active, setActive] = useState(() => {
-    try {
-      const id = typeof window !== 'undefined' && window.location.hash ? window.location.hash.replace('#', '') : 'home';
-      return LINKS.some((l) => l.id === id) ? id : 'home';
-    } catch {
-      return 'home';
-    }
-  });
-
-  const handleLinkClick = (id) => {
-    setOpen(false);
-    setActive(id);
-  };
+  const navLinks = [
+    { id: "home", label: "Home" },
+    { id: "about", label: "About" },
+    { id: "skills", label: "Skills" },
+    { id: "projects", label: "Projects" },
+    { id: "process", label: "Process" },
+    { id: "testimonials", label: "Testimonials" },
+    { id: "contact", label: "Contact" },
+  ];
 
   useEffect(() => {
-    const sections = LINKS
-      .map((l) => document.getElementById(l.id))
-      .filter(Boolean);
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 40);
 
-    if (!sections.length) return;
+      const sections = navLinks.map(link => document.getElementById(link.id));
+      const scrollPosition = window.scrollY + 200;
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setActive(entry.target.id);
-          }
-        });
-      },
-      {
-        root: null,
-        rootMargin: "0px 0px -50% 0px",
-        threshold: 0.25,
+      for (let i = sections.length - 1; i >= 0; i--) {
+        const section = sections[i];
+        if (section && section.offsetTop <= scrollPosition) {
+          setActiveSection(navLinks[i].id);
+          break;
+        }
       }
-    );
+    };
 
-    sections.forEach((sec) => observer.observe(sec));
-
-
-
-    return () => observer.disconnect();
-  // LINKS is a static constant — safe to exclude from deps
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  const scrollToSection = (id) => {
+    setMobileMenuOpen(false);
+    const element = document.getElementById(id);
+    if (element) {
+      element.scrollIntoView({ behavior: "smooth" });
+    }
+  };
+
   return (
-    <nav className="fixed top-0 w-full z-50 bg-slate-950/80 backdrop-blur-md">
-      <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
-
-        {/* Logo */}
-        <h1 className="text-xl font-bold text-cyan-400">website</h1>
-
-        {/* Desktop Menu */}
-        <ul className="hidden md:flex gap-8">
-          {LINKS.map((l) => (
-            <li key={l.id}>
-              <a
-                href={`#${l.id}`}
-                onClick={() => handleLinkClick(l.id)}
-                className={`${active === l.id ? "text-white font-semibold border-b-2 border-cyan-400 pb-1" : "text-gray-300"} hover:text-white cursor-pointer`}
-                aria-current={active === l.id ? "true" : undefined}
-              >
-                {l.label}
-              </a>
-            </li>
-          ))}
-        </ul> 
-
-        {/* Mobile toggle */}
-        <button
-          className="md:hidden text-gray-300"
-          aria-label={open ? "Close menu" : "Open menu"}
-          onClick={() => setOpen((s) => !s)}
+    <header
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+        scrolled
+          ? "bg-[#070c1a]/85 backdrop-blur-md border-b border-cyan-500/20 py-3 shadow-[0_4px_20px_rgba(0,0,0,0.4)]"
+          : "bg-transparent py-5"
+      }`}
+    >
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+        
+        {/* LOGO */}
+        <a 
+          href="#home"
+          onClick={(e) => { e.preventDefault(); scrollToSection("home"); }}
+          className="flex items-center gap-2.5 group cursor-pointer"
         >
-          <i className={`fa-solid ${open ? "fa-xmark" : "fa-bars"}`}></i>
-        </button>
+          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-400 to-blue-600 flex items-center justify-center font-bold text-slate-950 text-lg shadow-[0_0_15px_rgba(6,182,212,0.4)] group-hover:scale-105 transition-transform duration-300">
+            SJ
+          </div>
+          <span className="text-xl font-bold tracking-tight text-white group-hover:text-cyan-400 transition-colors">
+            Sarbajit Jana
+          </span>
+        </a>
 
-        {/* Desktop Button */}
-        <button className="hidden md:inline-block bg-cyan-500 hover:bg-cyan-600 text-white px-5 py-2 rounded-lg text-sm">
-          Hire Me
-        </button>
+        {/* DESKTOP NAV LINKS */}
+        <nav className="hidden md:flex items-center gap-1 lg:gap-2 px-3 py-1.5 rounded-full bg-slate-900/60 border border-cyan-500/15 backdrop-blur-md">
+          {navLinks.map((link) => {
+            const isActive = activeSection === link.id;
+            return (
+              <button
+                key={link.id}
+                onClick={() => scrollToSection(link.id)}
+                className={`px-4 py-1.5 rounded-full text-sm font-medium transition-all duration-200 cursor-pointer ${
+                  isActive
+                    ? "bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 shadow-[0_0_10px_rgba(6,182,212,0.2)]"
+                    : "text-slate-300 hover:text-white hover:bg-slate-800/50"
+                }`}
+              >
+                {link.label}
+              </button>
+            );
+          })}
+        </nav>
+
+        {/* RIGHT SIDE ACTIONS */}
+        <div className="hidden md:flex items-center gap-3">
+          {/* Download CV */}
+          <a
+            href="/cv/resume.pdf"
+            download
+            className="flex items-center gap-2 px-4 py-2 rounded-full border border-cyan-500/40 text-cyan-300 hover:text-white bg-slate-900/60 hover:bg-cyan-500/20 text-sm font-medium transition-all duration-300 hover:shadow-[0_0_15px_rgba(6,182,212,0.3)] hover:-translate-y-0.5"
+          >
+            <Download className="w-4 h-4 text-cyan-400" />
+            <span>Download CV</span>
+          </a>
+
+          {/* Theme Toggle Button */}
+          <button
+            onClick={() => setDarkMode(!darkMode)}
+            className="w-9 h-9 rounded-full border border-slate-700/60 bg-slate-900/60 flex items-center justify-center text-slate-300 hover:text-cyan-400 hover:border-cyan-500/40 transition-colors"
+            title="Toggle Theme"
+          >
+            {darkMode ? <Sun className="w-4 h-4 text-cyan-400" /> : <Moon className="w-4 h-4" />}
+          </button>
+        </div>
+
+        {/* MOBILE MENU TOGGLE */}
+        <div className="flex md:hidden items-center gap-2">
+          <button
+            onClick={() => setDarkMode(!darkMode)}
+            className="w-9 h-9 rounded-full border border-slate-700/60 bg-slate-900/60 flex items-center justify-center text-slate-300"
+          >
+            {darkMode ? <Sun className="w-4 h-4 text-cyan-400" /> : <Moon className="w-4 h-4" />}
+          </button>
+
+          <button
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            className="w-10 h-10 rounded-xl border border-cyan-500/30 bg-slate-900/80 flex items-center justify-center text-cyan-400"
+          >
+            {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+          </button>
+        </div>
       </div>
 
-      {/* Mobile menu */}
-      {open && (
-        <div className="md:hidden bg-black border-t border-white/10">
-          <ul className="flex flex-col gap-4 px-6 py-6">
-            {LINKS.map((l) => (
-              <li key={l.id}>
-                <a
-                  href={`#${l.id}`}
-                  onClick={() => handleLinkClick(l.id)}
-                  className={`${active === l.id ? "text-white font-semibold border-b-2 border-cyan-400 pb-1" : "text-gray-300"} block hover:text-white`}
-                  aria-current={active === l.id ? "true" : undefined}
-                >
-                  {l.label}
-                </a>
-              </li>
-            ))}
-
-            <li>
-              <button onClick={() => setOpen(false)} className="w-full bg-cyan-500 hover:bg-cyan-600 text-white px-5 py-2 rounded-lg text-sm">
-                Hire Me
+      {/* MOBILE DRAWER */}
+      {mobileMenuOpen && (
+        <div className="md:hidden mt-3 px-4 pb-6 pt-2 bg-[#070c1a]/95 border-b border-cyan-500/30 backdrop-blur-xl animate-in slide-in-from-top duration-300">
+          <div className="flex flex-col gap-2">
+            {navLinks.map((link) => (
+              <button
+                key={link.id}
+                onClick={() => scrollToSection(link.id)}
+                className={`text-left px-4 py-2.5 rounded-xl text-base font-medium transition-all ${
+                  activeSection === link.id
+                    ? "bg-cyan-500/20 text-cyan-300 border border-cyan-500/30"
+                    : "text-slate-300 hover:bg-slate-800/60"
+                }`}
+              >
+                {link.label}
               </button>
-            </li>
-          </ul>
+            ))}
+            <a
+              href="/cv/resume.pdf"
+              download
+              className="mt-2 flex items-center justify-center gap-2 py-3 rounded-xl border border-cyan-500/40 bg-cyan-500/10 text-cyan-300 font-semibold"
+            >
+              <Download className="w-4 h-4 text-cyan-400" />
+              <span>Download CV</span>
+            </a>
+          </div>
         </div>
       )}
-    </nav>
+    </header>
   );
 };
 
