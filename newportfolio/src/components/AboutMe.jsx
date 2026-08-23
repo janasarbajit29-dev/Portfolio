@@ -125,7 +125,7 @@ const AboutMe = () => {
                   </div>
                   <div>
                     <div className="text-xs text-slate-400 font-medium">Email</div>
-                    <div className="text-sm font-semibold text-emerald-400 truncate max-w-[180px]">hello@sarbajit.dev</div>
+                    <div className="text-sm font-semibold text-emerald-400 truncate max-w-[180px]">janasarbajit29@gmail.com</div>
                   </div>
                 </div>
 
