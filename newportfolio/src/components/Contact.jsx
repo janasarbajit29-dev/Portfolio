@@ -15,15 +15,41 @@ const Contact = () => {
     message: "",
   });
 
-  const [submitted, setSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [statusMessage, setStatusMessage] = useState(null);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    setSubmitted(true);
-    setTimeout(() => {
-      setSubmitted(false);
-      setFormData({ name: "", email: "", subject: "", message: "" });
-    }, 4000);
+    setIsSubmitting(true);
+    setStatusMessage(null);
+
+    try {
+      const response = await fetch("http://localhost:5000/api/contact", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(formData),
+      });
+
+      const data = await response.json();
+
+      if (response.ok) {
+        setStatusMessage({ type: "success", text: "Message sent successfully! I'll get back to you soon." });
+        setFormData({ name: "", email: "", subject: "", message: "" });
+      } else {
+        setStatusMessage({ type: "error", text: data.message || "Failed to send message. Please try again." });
+      }
+    } catch (error) {
+      console.error("Submission error:", error);
+      setStatusMessage({ type: "error", text: "An error occurred. Please check your connection and try again." });
+    } finally {
+      setIsSubmitting(false);
+      
+      setTimeout(() => {
+        setStatusMessage(null);
+      }, 5000);
+    }
   };
 
   useGSAP(() => {
@@ -76,7 +102,7 @@ const Contact = () => {
                     <div>
                       <div className="text-xs text-slate-400 font-medium">Email</div>
                       <a href="mailto:hello@sarbajit.dev" className="text-sm font-semibold text-white hover:text-emerald-400 transition-colors">
-                        hello@sarbajit.dev
+                        janasarbajit29@gmail.com
                       </a>
                     </div>
                   </div>
@@ -89,7 +115,7 @@ const Contact = () => {
                     <div>
                       <div className="text-xs text-slate-400 font-medium">Phone</div>
                       <a href="tel:+919876543210" className="text-sm font-semibold text-white hover:text-emerald-400 transition-colors">
-                        +91 98765 43210
+                        +91 8653020537
                       </a>
                     </div>
                   </div>
@@ -119,10 +145,17 @@ const Contact = () => {
             <div className="lg:col-span-7">
               <form onSubmit={handleSubmit} className="bg-slate-900 p-6 sm:p-8 rounded-2xl border border-slate-700 space-y-5 shadow-xl">
                 
-                {submitted && (
+                {statusMessage && statusMessage.type === 'success' && (
                   <div className="p-4 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 text-sm font-medium flex items-center gap-2 animate-in fade-in">
                     <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0" />
-                    Thank you! Your message has been sent successfully.
+                    {statusMessage.text}
+                  </div>
+                )}
+
+                {statusMessage && statusMessage.type === 'error' && (
+                  <div className="p-4 rounded-xl bg-red-500/20 border border-red-500/40 text-red-400 text-sm font-medium flex items-center gap-2 animate-in fade-in">
+                    <CheckCircle2 className="w-5 h-5 text-red-400 shrink-0" />
+                    {statusMessage.text}
                   </div>
                 )}
 
@@ -183,10 +216,15 @@ const Contact = () => {
                 {/* Submit Button */}
                 <button
                   type="submit"
-                  className="w-full py-4 rounded-xl bg-[#FBB02D] hover:bg-amber-400 text-slate-950 font-bold text-base flex items-center justify-center gap-2 cursor-pointer transition-all duration-300 hover:shadow-[0_0_20px_rgba(251,176,45,0.6)]"
+                  disabled={isSubmitting}
+                  className={`w-full py-4 rounded-xl font-bold text-base flex items-center justify-center gap-2 transition-all duration-300 ${
+                    isSubmitting
+                      ? "bg-amber-400/70 text-slate-900 cursor-not-allowed"
+                      : "bg-[#FBB02D] hover:bg-amber-400 text-slate-950 cursor-pointer hover:shadow-[0_0_20px_rgba(251,176,45,0.6)]"
+                  }`}
                 >
-                  <span>Send Message</span>
-                  <Send className="w-4 h-4" />
+                  <span>{isSubmitting ? "Sending..." : "Send Message"}</span>
+                  <Send className={`w-4 h-4 ${isSubmitting ? "animate-pulse" : ""}`} />
                 </button>
 
               </form>

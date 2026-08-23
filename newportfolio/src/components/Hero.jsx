@@ -59,20 +59,20 @@ const Hero = () => {
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-800 border border-slate-700 mb-8">
               <span className="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#FBB02D]" />
               <span className="text-xs font-medium text-slate-300 tracking-wide">
-                Software Developer
+                Full Stack Developer
               </span>
             </div>
 
             {/* Main Headline */}
             <h1 ref={titleRef} className="text-5xl sm:text-6xl lg:text-7xl font-serif font-bold tracking-tight text-white leading-[1.1] mb-6 drop-shadow-2xl">
               I build <span className="text-white">digital</span><br />
-              <span className="text-emerald-400 italic">experiences</span><br />
-              that matter.
+              <span className="text-emerald-400 italic">web experiences</span><br />
+               that stand out.
             </h1>
 
             {/* Subtitle / Bio */}
             <p ref={subtextRef} className="text-base sm:text-lg text-slate-400 font-normal leading-relaxed max-w-xl mb-10">
-              I'm <span className="text-white font-semibold">Sarbajit Jana</span>, a passionate full-stack developer who loves turning ideas into scalable, beautiful and performant web applications.
+              I'm <span className="text-white font-semibold">Sarbajit Jana</span> , a passionate Full Stack Developer who turns ideas into modern, scalable, and engaging web applications.
             </p>
 
             {/* Action Buttons */}
@@ -98,7 +98,7 @@ const Hero = () => {
             <div className="flex items-center gap-3">
               {/* GitHub */}
               <a
-                href="https://github.com"
+                href="https://github.com/janasarbajit29-dev"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="GitHub"
@@ -111,7 +111,7 @@ const Hero = () => {
 
               {/* LinkedIn */}
               <a
-                href="https://linkedin.com"
+                href="https://www.linkedin.com/in/sarbajit-jana-713809361"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LinkedIn"
@@ -122,8 +122,8 @@ const Hero = () => {
                 </svg>
               </a>
 
-              {/* Twitter / X */}
-              <a
+               
+              {/* <a
                 href="https://twitter.com"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -133,11 +133,11 @@ const Hero = () => {
                 <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
                   <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
                 </svg>
-              </a>
+              </a> */}
 
               {/* Email */}
               <a
-                href="mailto:hello@sarbajit.dev"
+                href="https://mail.google.com/"
                 aria-label="Email"
                 className="w-10 h-10 rounded-xl border border-slate-800 bg-slate-900 flex items-center justify-center text-slate-400 hover:text-white hover:border-slate-600 transition-all duration-300"
               >
