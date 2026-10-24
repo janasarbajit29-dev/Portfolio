@@ -1,5 +1,5 @@
-import React, { useRef } from "react";
-import { FolderGit2, ArrowRight, ExternalLink, Code2 } from "lucide-react";
+import React, { useRef, useState } from "react";
+import { FolderGit2, ArrowRight, ExternalLink, Code2, ChevronDown, ChevronUp } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
@@ -9,37 +9,43 @@ gsap.registerPlugin(ScrollTrigger);
 const Projects = () => {
   const container = useRef();
   const cardsRef = useRef([]);
+  const [expandedCards, setExpandedCards] = useState({});
+
+  const toggleExpand = (id) => {
+    setExpandedCards((prev) => {
+      const next = { ...prev, [id]: !prev[id] };
+      // Refresh ScrollTrigger calculations after DOM layout change
+      setTimeout(() => ScrollTrigger.refresh(), 350);
+      return next;
+    });
+  };
 
   const projects = [
     {
       id: 1,
-      title: "FinTrack Dashboard",
+      title: "Jewelry E-commerce Website",
       badge: "Full Stack",
-      description: "A modern finance dashboard for tracking expenses, budgets and analytics.",
-      image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=800&auto=format&fit=crop",
-      tags: ["Next.js", "TypeScript", "Tailwind CSS", "Chart.js"],
-      demoUrl: "https://github.com",
-      githubUrl: "https://github.com",
+      shortDescription:
+        "An elegant jewelry e-commerce platform designed to deliver a premium online shopping experience, with a focus on beautiful product presentation, intuitive navigation, and a refined visual identity.",
+      extendedDescription:
+        "Features a luxury jewelry-focused storefront built with React and Tailwind CSS, including interactive 'Watch & Buy' reels showcase, hover-zoom product image gallery, customer reviews, and responsive mobile navigation. Provides live debounced search, category filtering, and price sliders. Includes full shopping workflows with persistent cart management, wishlists, and multi-step checkout. Powered by an Express.js and MongoDB backend featuring JWT authentication, Google OAuth, Zod validation, and Cloudinary media handling.",
+      image: "/projects/jewelry.png",
+      tags: ["React", "Node.js", "Express.js", "MongoDB", "Tailwind CSS", "JWT"],
+      demoUrl: "https://julears.vercel.app",
+      githubUrl: "https://github.com/Rakesh20052022/julears",
     },
     {
       id: 2,
-      title: "ShopVista E-commerce",
-      badge: "Full Stack",
-      description: "Feature-rich e-commerce platform with secure payments and admin panel.",
-      image: "https://images.unsplash.com/photo-1472851294608-062f824d29cc?q=80&w=800&auto=format&fit=crop",
-      tags: ["React", "Node.js", "MongoDB", "Stripe"],
-      demoUrl: "https://github.com",
-      githubUrl: "https://github.com",
-    },
-    {
-      id: 3,
-      title: "Taskify AI",
-      badge: "Web App",
-      description: "AI-powered productivity app to manage tasks, deadlines and team collaboration.",
-      image: "https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=800&auto=format&fit=crop",
-      tags: ["Next.js", "OpenAI API", "Prisma", "PostgreSQL"],
-      demoUrl: "https://github.com",
-      githubUrl: "https://github.com",
+      title: "AURA AI Chatbot",
+      badge: "AI Web App",
+      shortDescription:
+        "A personal AI chatbot designed with a modern interface and a Python-powered backend, combining a friendly user experience with a modular authentication and database architecture.",
+      extendedDescription:
+        "Completed Implementation: Features a responsive dark-themed AI workspace built in React and Tailwind CSS, complete with conversation navigation and dynamic composers. Implemented end-to-end user authentication with signup/login forms, client validation (React Hook Form, Zod), and centralized Zustand store. Backed by a modular FastAPI Python architecture connected to PostgreSQL via SQLAlchemy ORM and Alembic migrations. Employs secure user data handling with salted bcrypt password hashing and stateless JWT bearer authentication.\n\nArchitecture In-Progress: Backend RAG pipeline with pgvector semantic retrieval, streaming AI responses, and browser speech synthesis greetings are in active development.",
+      image: "/projects/aura.jpg",
+      tags: ["FastAPI", "Python", "PostgreSQL", "SQLAlchemy", "React", "Tailwind CSS", "JWT"],
+      demoUrl: "https://ai-chatbot-lime-rho.vercel.app",
+      githubUrl: "https://github.com/janasarbajit29-dev/Ai-chatbot",
     },
   ];
 
@@ -73,7 +79,7 @@ const Projects = () => {
               <FolderGit2 className="w-5 h-5" />
             </div>
             <div>
-              <h2 className="text-3xl font-serif font-bold text-white tracking-tight">Selected Work</h2>
+              <h2 className="text-3xl font-serif font-bold text-white tracking-tight">Portfolio Projects</h2>
             </div>
           </div>
 
@@ -91,95 +97,173 @@ const Projects = () => {
         </div>
 
         {/* PROJECTS GRID */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {projects.map((project, index) => (
-            <div
-              key={project.id}
-              ref={(el) => (cardsRef.current[index] = el)}
-              className="bg-slate-800 rounded-3xl overflow-hidden border border-slate-700 flex flex-col group hover:-translate-y-2 hover:rotate-1 hover:shadow-2xl hover:shadow-emerald-400/20 transition-all duration-300"
-            >
-              {/* IMAGE PREVIEW & BADGE */}
-              <div className="relative h-52 overflow-hidden bg-slate-950">
-                <img
-                  src={project.image}
-                  alt={project.title}
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 opacity-90 group-hover:opacity-100"
-                  onError={(e) => {
-                    e.target.src = "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=800&auto=format&fit=crop";
-                  }}
-                />
-                
-                {/* Dark Gradient Overlay */}
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-800 via-slate-800/20 to-transparent" />
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+          {projects.map((project, index) => {
+            const isExpanded = Boolean(expandedCards[project.id]);
 
-                {/* Category Badge Top Right */}
-                <div className="absolute top-4 right-4 z-10">
-                  <span className="px-3 py-1 rounded-full bg-slate-900 border border-slate-700 text-emerald-400 text-xs font-semibold backdrop-blur-md flex items-center gap-1.5 shadow-lg">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-                    {project.badge}
-                  </span>
-                </div>
+            return (
+              <div
+                key={project.id}
+                ref={(el) => (cardsRef.current[index] = el)}
+                className="bg-slate-800 rounded-3xl overflow-hidden border border-slate-700 flex flex-col group hover:-translate-y-2 hover:rotate-1 hover:shadow-2xl hover:shadow-emerald-400/20 transition-all duration-300"
+              >
+                {/* IMAGE PREVIEW & BADGE */}
+                <div className="relative h-52 overflow-hidden bg-slate-950">
+                  <img
+                    src={project.image}
+                    alt={project.title}
+                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 opacity-90 group-hover:opacity-100"
+                    onError={(e) => {
+                      e.target.src = "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=800&auto=format&fit=crop";
+                    }}
+                  />
+                  
+                  {/* Dark Gradient Overlay */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-800 via-slate-800/20 to-transparent" />
 
-                {/* Hover Quick Actions */}
-                <div className="absolute inset-0 bg-slate-900/60 backdrop-blur-xs opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-4">
-                  <a
-                    href={project.demoUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-11 h-11 rounded-full bg-emerald-400 text-slate-950 flex items-center justify-center font-bold hover:scale-110 transition-transform shadow-[0_0_15px_rgba(251,176,45,0.6)]"
-                    title="Live Preview"
-                  >
-                    <ExternalLink className="w-5 h-5" />
-                  </a>
-                  <a
-                    href={project.githubUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-11 h-11 rounded-full bg-slate-800 text-white border border-slate-600 flex items-center justify-center font-bold hover:scale-110 transition-transform shadow-lg"
-                    title="View Source Code"
-                  >
-                    <Code2 className="w-5 h-5" />
-                  </a>
-                </div>
-              </div>
-
-              {/* CARD BODY */}
-              <div className="p-6 flex-1 flex flex-col justify-between">
-                <div>
-                  <h3 className="text-xl font-bold text-white mb-2 group-hover:text-emerald-400 transition-colors">
-                    {project.title}
-                  </h3>
-                  <p className="text-slate-300 text-sm leading-relaxed mb-5">
-                    {project.description}
-                  </p>
-                </div>
-
-                <div>
-                  {/* Tech Tags Pills */}
-                  <div className="flex flex-wrap items-center gap-2 mb-6">
-                    {project.tags.map((tag, idx) => (
-                      <span
-                        key={idx}
-                        className="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 text-slate-300 text-xs font-medium"
-                      >
-                        {tag}
-                      </span>
-                    ))}
+                  {/* Category Badge Top Right */}
+                  <div className="absolute top-4 right-4 z-10">
+                    <span className="px-3 py-1 rounded-full bg-slate-900 border border-slate-700 text-emerald-400 text-xs font-semibold backdrop-blur-md flex items-center gap-1.5 shadow-lg">
+                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                      {project.badge}
+                    </span>
                   </div>
 
-                  {/* Bottom Action Arrow */}
-                  <div className="pt-4 border-t border-slate-700 flex items-center justify-between">
-                    <span className="text-xs text-slate-400 font-medium group-hover:text-emerald-400 transition-colors">Explore Project</span>
-                    <div className="w-8 h-8 rounded-full bg-slate-900 border border-slate-700 flex items-center justify-center text-slate-400 group-hover:bg-emerald-400 group-hover:text-slate-950 transition-all duration-300 shadow-lg">
-                      <ArrowRight className="w-4 h-4" />
+                  {/* Hover Quick Actions */}
+                  <div className="absolute inset-0 bg-slate-900/60 backdrop-blur-xs opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-4">
+                    <a
+                      href={project.demoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-11 h-11 rounded-full bg-emerald-400 text-slate-950 flex items-center justify-center font-bold hover:scale-110 transition-transform shadow-[0_0_15px_rgba(251,176,45,0.6)]"
+                      title="Live Preview"
+                    >
+                      <ExternalLink className="w-5 h-5" />
+                    </a>
+                    <a
+                      href={project.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-11 h-11 rounded-full bg-slate-800 text-white border border-slate-600 flex items-center justify-center font-bold hover:scale-110 transition-transform shadow-lg"
+                      title="View Source Code"
+                    >
+                      <Code2 className="w-5 h-5" />
+                    </a>
+                  </div>
+                </div>
+
+                {/* CARD BODY */}
+                <div className="p-6 flex-1 flex flex-col justify-between">
+                  <div>
+                    <h3 className="text-xl font-bold text-white mb-2 group-hover:text-emerald-400 transition-colors">
+                      {project.title}
+                    </h3>
+
+                    {/* Short Description & Expandable Details */}
+                    <div className="mb-5">
+                      <p
+                        className={`text-slate-300 text-sm leading-relaxed ${
+                          isExpanded ? "" : "line-clamp-2"
+                        }`}
+                        style={
+                          !isExpanded
+                            ? {
+                                display: "-webkit-box",
+                                WebkitLineClamp: 2,
+                                WebkitBoxOrient: "vertical",
+                                overflow: "hidden",
+                              }
+                            : {}
+                        }
+                      >
+                        {project.shortDescription}
+                      </p>
+
+                      {/* Smooth Collapsible Extended Description */}
+                      <div
+                        className={`overflow-hidden transition-all duration-300 ease-in-out ${
+                          isExpanded
+                            ? "max-h-[600px] opacity-100 mt-3 pt-3 border-t border-slate-700/60"
+                            : "max-h-0 opacity-0"
+                        }`}
+                      >
+                        <div className="space-y-2.5">
+                          {project.extendedDescription.split("\n\n").map((para, pIdx) => (
+                            <p key={pIdx} className="text-slate-300 text-xs leading-relaxed">
+                              {para}
+                            </p>
+                          ))}
+                        </div>
+                      </div>
+
+                      {/* Subtle See More / See Less Link */}
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.preventDefault();
+                          e.stopPropagation();
+                          toggleExpand(project.id);
+                        }}
+                        className="inline-flex items-center gap-1.5 mt-2.5 text-xs font-semibold text-emerald-400 hover:text-emerald-300 transition-colors cursor-pointer focus:outline-none"
+                        aria-expanded={isExpanded}
+                      >
+                        <span>{isExpanded ? "See Less" : "See More"}</span>
+                        {isExpanded ? (
+                          <ChevronUp className="w-3.5 h-3.5" />
+                        ) : (
+                          <ChevronDown className="w-3.5 h-3.5" />
+                        )}
+                      </button>
                     </div>
                   </div>
+
+                  <div>
+                    {/* Tech Tags Pills */}
+                    <div className="flex flex-wrap items-center gap-2 mb-6">
+                      {project.tags.map((tag, idx) => (
+                        <span
+                          key={idx}
+                          className="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 text-slate-300 text-xs font-medium"
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+
+                    {/* Bottom Action Area */}
+                    <div className="pt-4 border-t border-slate-700 flex items-center justify-between">
+                      {project.demoUrl && (
+                        <a
+                          href={project.demoUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-400 hover:text-white transition-colors group/demo"
+                        >
+                          <span>Live Demo</span>
+                          <ExternalLink className="w-3.5 h-3.5 transition-transform group-hover/demo:-translate-y-0.5 group-hover/demo:translate-x-0.5" />
+                        </a>
+                      )}
+                      <a
+                        href={project.demoUrl || project.githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center gap-2 group/link ml-auto"
+                      >
+                        <span className="text-xs text-slate-400 font-medium group-hover/link:text-emerald-400 transition-colors">
+                          Explore Project
+                        </span>
+                        <div className="w-8 h-8 rounded-full bg-slate-900 border border-slate-700 flex items-center justify-center text-slate-400 group-hover/link:bg-emerald-400 group-hover/link:text-slate-950 transition-all duration-300 shadow-lg">
+                          <ArrowRight className="w-4 h-4" />
+                        </div>
+                      </a>
+                    </div>
+                  </div>
+
                 </div>
 
               </div>
-
-            </div>
-          ))}
+            );
+          })}
         </div>
 
       </div>
